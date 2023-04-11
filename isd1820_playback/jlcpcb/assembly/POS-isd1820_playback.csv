@@ -1,0 +1,9 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+C1,0.1uF,C_Disc_D3.0mm_W1.6mm_P2.50mm,124.46,-81.24,90.0,top
+J1,ISD1820,DIP-14_W7.62mm_Socket,114.3,-76.2,0.0,top
+J2,VCC,PinHeader_1x02_P2.54mm_Vertical,127.635,-91.44,90.0,top
+J3,GND,PinHeader_1x02_P2.54mm_Vertical,127.635,-76.2,90.0,top
+J4,SPK,PinHeader_1x02_P2.54mm_WITH_PADS,109.855,-80.01,0.0,bottom
+J5,SPK,PinHeader_1x02_P2.54mm_WITH_PADS,109.855,-90.17,0.0,bottom
+JP1,Jumper_3_Bridged12,PinHeader_1x03_P2.54mm_Vertical,127.635,-81.28,0.0,top
+R1,100K,R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,124.46,-86.36,-90.0,top

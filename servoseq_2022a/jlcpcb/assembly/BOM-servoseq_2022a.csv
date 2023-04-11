@@ -1,0 +1,11 @@
+Comment,Designator,Footprint,LCSC
+ATtiny85-20P,U1,DIP-8_W7.62mm,
+SW_DIP_x03,SW1,DIP-6_W7.62mm_Socket,
+SIG,J3,PinHeader_1x02_P2.54mm_Vertical,
+GND,J2,PinHeader_1x04_P2.54mm_Vertical,
+PWR,J1,PinHeader_1x04_P2.54mm_Vertical,
+MountingHole,H4,MountingHole_2.1mm,
+MountingHole,H3,MountingHole_2.1mm,
+MountingHole,H2,MountingHole_2.1mm,
+MountingHole,H1,MountingHole_2.1mm,
+0.1uF,C1,C_Disc_D3.0mm_W1.6mm_P2.50mm,

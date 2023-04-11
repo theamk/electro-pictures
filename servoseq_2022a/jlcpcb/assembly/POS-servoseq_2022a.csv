@@ -1,0 +1,7 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+C1,0.1uF,C_Disc_D3.0mm_W1.6mm_P2.50mm,135.89,-77.47,0.0,top
+J1,PWR,PinHeader_1x04_P2.54mm_Vertical,115.57,-78.74,0.0,top
+J2,GND,PinHeader_1x04_P2.54mm_Vertical,113.03,-78.74,0.0,top
+J3,SIG,PinHeader_1x02_P2.54mm_Vertical,118.11,-83.82,180.0,top
+SW1,SW_DIP_x03,DIP-6_W7.62mm_Socket,140.97,-86.36,180.0,top
+U1,ATtiny85-20P,DIP-8_W7.62mm,121.92,-78.74,0.0,top
