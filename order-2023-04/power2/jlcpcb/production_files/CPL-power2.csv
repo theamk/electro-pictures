@@ -1,0 +1,4 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+F1,16V 1.5A 100A 3A 1812 Resettable Fuses,R_1812_4532Metric,129.54,-100.33,180.0,top
+J1,Conn_02x04_Counter_Clockwise,PinHeader_2x04_P2.54mm_Vertical_SMD,129.3,-91.44,0.0,top
+J2,XH2.54-2P PH2.0,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,129.54,-106.68,0.0,top

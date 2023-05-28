@@ -1,0 +1,4 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+J1,-,PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left,90.17,-50.8,90.0,top
+J2,+,PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left,90.17,-67.31,-90.0,top
+R1,220,R_1206_3216Metric,90.3625,-56.515,180.0,top
