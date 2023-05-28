@@ -1,4 +1,5 @@
 Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+D1,LED,LED_D5.0mm,90.175,-60.96,0.0,top
 J1,MTP125-1102S1,PinHeader_1x02_P2.54mm_Vertical,90.175,-53.34,90.0,top
 J2,MTP125-1102S1,PinHeader_1x02_P2.54mm_Vertical,90.165,-66.04,-90.0,top
 R1,220,R_1206_3216Metric,90.3625,-56.515,180.0,top
