@@ -2,7 +2,7 @@
 
   (uuid a19ec80b-914b-472c-b5ce-4d8c23593c70)
 
-  (paper "A4")
+  (paper "USLetter")
 
   (lib_symbols
     (symbol "Connector:Conn_01x04_Pin" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
