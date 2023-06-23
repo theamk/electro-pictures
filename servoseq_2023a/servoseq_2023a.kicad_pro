@@ -56,7 +56,14 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        "courtyards_overlap|123312001|97147909|0daaf1e2-e36e-4bf0-99ee-a365c76142ae|6bdb1b8e-5a73-4930-9fa0-20698f76ca51",
+        "courtyards_overlap|131223001|86569999|0daaf1e2-e36e-4bf0-99ee-a365c76142ae|65ebe7c6-13f6-475e-92a2-8f22f6afe825",
+        "courtyards_overlap|131223001|97339999|0daaf1e2-e36e-4bf0-99ee-a365c76142ae|a9e2ab70-45f2-4f9e-936e-5e21a932e138",
+        "courtyards_overlap|155036370|96953358|ce2583dc-ca33-49c7-995c-4b2d1f2e8d32|e3e96bef-131b-478f-8707-749ffe9b1e91",
+        "courtyards_overlap|155405093|85672642|aeef8429-25d0-40e9-82d8-78bd070a1fb4|e3e96bef-131b-478f-8707-749ffe9b1e91",
+        "lib_footprint_issues|143956808|91947572|1bd909ad-35a1-4e05-beea-8595d90015dc|00000000-0000-0000-0000-000000000000"
+      ],
       "meta": {
         "version": 2
       },
@@ -197,9 +204,7 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [
-      "power_pin_not_driven|1143000|838200|0396e589-30ec-401f-95dd-cbf6f8b4c87f|00000000-0000-0000-0000-000000000000|||"
-    ],
+    "erc_exclusions": [],
     "meta": {
       "version": 0
     },

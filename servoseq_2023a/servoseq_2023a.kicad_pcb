@@ -408,7 +408,7 @@
     (at 146.685 92.329)
     (descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
-    (property "LCSC" "C23162")
+    (property "LCSC" "C21190")
     (property "Sheetfile" "servoseq_2023a.kicad_sch")
     (property "Sheetname" "")
     (property "ki_description" "Resistor")
@@ -419,7 +419,7 @@
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp 0e793dc6-d42b-41f3-8833-a9f330187a6c)
     )
-    (fp_text value "4.7K" (at 0 1.43) (layer "F.Fab") hide
+    (fp_text value "1K" (at 0 1.43) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp eba4b9ee-76b9-47aa-b3de-43c9eecf5cc0)
     )
@@ -1445,7 +1445,7 @@
     (descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
     (tags "resistor")
     (property "Field5" "")
-    (property "LCSC" "C23162")
+    (property "LCSC" "C21190")
     (property "Sheetfile" "servoseq_2023a.kicad_sch")
     (property "Sheetname" "")
     (property "ki_description" "Resistor")
@@ -1456,7 +1456,7 @@
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp d2688ad8-8247-404b-b0eb-793dcd2109af)
     )
-    (fp_text value "4.7K" (at 0 1.43) (layer "F.Fab") hide
+    (fp_text value "1K" (at 0 1.43) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp ea9d402e-1b95-4572-8364-85c9c3285b0c)
     )
