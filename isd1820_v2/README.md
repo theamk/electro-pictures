@@ -1,0 +1,38 @@
+Sound recorder board for ISD1820 chip
+
+Accepts a pre-recorded sound recorder chip (ISD1820) and plays sounds, once or looped.
+A separate device records the sounds.
+
+Revision 0 (not assembled)
+----------
+
+Modified 2022 version to incorporate speaker mount, testing the
+hole cutting capabilities and idea of mounting speaker directly to board.
+
+Testing notes:
+- Holes could be a bit closer
+
+Revision 1
+----------
+
+- Converted all parts to SMD
+  - sadly except socket, they had no DIP-14 SMD sockets in stock.
+- Added real loop/once switch
+- Added second set of pads inside the PCB to mount speaker more rigidly
+
+Testing notes:
+- Works pretty well!
+- Soldering speaker takes a while. Could increase hole diameter a bit so it's easier.
+
+Revision 2
+----------
+- increased hole size from 1.0 to 1.5 mm
+
+NOTE: had to rotate DIP socket at order step
+
+Thought about removing outer set of speaker pads, decided it's OK.
+Thought about adding "rev2" to silkscreen, decided it's OK
+
+Order quote:  for 30x
+
+

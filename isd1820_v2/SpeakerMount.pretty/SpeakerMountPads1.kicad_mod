@@ -18,9 +18,9 @@
     (tstamp 74f5b7ca-356a-48e8-8d76-a50a4ab6fce5)
   )
   (pad "1" smd rect (at -1.27 0) (size 5.08 2.54) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp eab09fb2-bb83-429f-837a-00579b4664e0))
-  (pad "1" thru_hole oval (at 0 0) (size 1.7018 1.7018) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 145d6a1c-8cd9-429e-9ac2-8d4abad05ba8))
+  (pad "1" thru_hole circle (at 0 0) (size 2.2018 2.2018) (drill 1.5) (layers "*.Cu" "*.Mask") (tstamp 145d6a1c-8cd9-429e-9ac2-8d4abad05ba8))
   (pad "2" smd rect (at -1.27 2.54) (size 5.08 2.54) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 5f680d5a-285b-422c-a61c-863d0f4ca10e))
-  (pad "2" thru_hole oval (at 0 2.54) (size 1.7018 1.7018) (drill 1) (layers "*.Cu" "*.Mask") (tstamp 6d4e4b03-98b2-479c-9a64-3e4cfd0dd101))
+  (pad "2" thru_hole circle (at 0 2.54) (size 2.2018 2.2018) (drill 1.5) (layers "*.Cu" "*.Mask") (tstamp 6d4e4b03-98b2-479c-9a64-3e4cfd0dd101))
   (model "${KICAD6_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.wrl"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
