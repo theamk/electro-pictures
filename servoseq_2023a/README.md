@@ -26,10 +26,9 @@ Improved pulse resistance, motivated by evtseq_2023a work.
 - Add 220 ohm resistors to signal lines
 - Add 10 ohm to power
 - Replaced 10uF cap with 22uF + 0.1uF cap
-
-NOT DONE:
+- Added fills around power + servo connectors to prevent delamination from rough handling
 - Add "rev2" to silkscreen
 
-Order quote: $44.12 for 30x
+Order quote: $43.67 for 30x (blue, lead-free)
 
 
