@@ -26,13 +26,13 @@ Testing notes:
 
 Revision 2
 ----------
-- increased hole size from 1.0 to 1.5 mm
-
-NOTE: had to rotate DIP socket at order step
+- Increased hole size from 1.0 to 1.5 mm
+- Added fills around power connector to prevent delamination from rough handling
+- Added "rev2" to silkscreen
+- Corrected rotation of DIP socket
 
 Thought about removing outer set of speaker pads, decided it's OK.
-Thought about adding "rev2" to silkscreen, decided it's OK
 
-Order quote:  for 30x
+Order quote: $56.99 for 50x (black, lead-free)
 
 
