@@ -27,5 +27,21 @@ Order notes:
 Ordered: $35.02 for 5x (green, lead-free)
 almost half is from 5x "enhanced" parts
 
+Check results:
+- default mode (both channels at once) works, gets ~2uA idle current
+- chained mode does not work, forgot caaps
+
+Revision 2
+----------
+
+Fixed chained mode with RC circuit
+Made chained mode the default
+
+Ordered: $54.13 for 30x (green, lead-free)
+
+
+
+
+
 
 
