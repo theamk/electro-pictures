@@ -23,6 +23,28 @@ void delay_ms (uint16_t ms) {
 static uint16_t servo1_pos = 1000;
 static uint16_t servo2_pos = 1000;
 
+#define NUM_PROGRAMS   4
+
+// How many steps/cycle we have (each step is 20mS)
+// Note only steps 0-200 should be used, 200+ is "break" (should be same as 0)
+#define MAX_STEP   225
+
+/*
+  on step duration:
+  servoseq_2023b (analog) has "short" duration of 4.1-5.3 sec, "long" of 9.1-10.5 sec  (usually on shorter range)
+  servoseq_2023a (digital) has durations depending on the program, but often multiple of 4.5 sec
+  all STM8 chips has +/- 5% tolerance, so 1 sec delay might actuaally be 1.05 sec
+
+  Our cycle is 230 steps, or 4.6 seconds.. of those:
+  0.2 seconds (cycles -10..0) after reset is "cooldown"
+  4 seconds (cycles 0..200) is main cycle
+  rest      (cycles 201..MAX_STEP) is "prep"
+*/
+
+int16_t limit(int16_t val, int16_t min, int16_t max) {
+  return (val < min) ? min : (val > max) ? max : val;
+}
+
 void main(void)
 {
 
@@ -38,58 +60,133 @@ void main(void)
   CLK_SYSCLKConfig(CLK_PRESCALER_CPUDIV1);
   CLK_PeripheralClockConfig(CLK_PERIPHERAL_TIMER1, ENABLE);
 
-  for (uint8_t i=0; i<2; i++) {
-    delay_ms(50);
-    GPIO_WriteReverse(LED_GPIO_PORT, LED_GPIO_PIN);
-  };
-
   // We use TIM1, with 1 count per uS, with period of 20mS
   TIM1_DeInit();
   TIM1_TimeBaseInit(16, TIM1_COUNTERMODE_UP, 20000, 0);
 
   /*
-  TIM1_OC1Init(TIM1_OCMODE_PWM1,                
-               TIM1_OUTPUTSTATE_ENABLE, 
-               TIM1_OUTPUTNSTATE_ENABLE, 
-               1000, 
-               TIM1_OCPOLARITY_LOW, 
-               TIM1_OCNPOLARITY_LOW, 
-               TIM1_OCIDLESTATE_RESET, 
-               TIM1_OCNIDLESTATE_RESET);                 
-  TIM1_CtrlPWMOutputs(ENABLE);
+    TIM1_OC1Init(TIM1_OCMODE_PWM1,                
+    TIM1_OUTPUTSTATE_ENABLE, 
+    TIM1_OUTPUTNSTATE_ENABLE, 
+    1000, 
+    TIM1_OCPOLARITY_LOW, 
+    TIM1_OCNPOLARITY_LOW, 
+    TIM1_OCIDLESTATE_RESET, 
+    TIM1_OCNIDLESTATE_RESET);                 
+    TIM1_CtrlPWMOutputs(ENABLE);
   */
     
   TIM1_Cmd(ENABLE);
-  
-  // How many steps/cycle we have
-#define MAX_STEP   (50 * 5)
-  uint16_t step = 0;
-  
-  while (1)
-  {
-    // Wait for timer to reset
-    while (TIM1_GetCounter() > 1000) {};
-    GPIO_WriteHigh(SERVO_GPIO_PORT, SERVO1_GPIO_PIN | SERVO2_GPIO_PIN);
-    // Send servo out for 2mS
-    while (1) {
-      uint16_t c = TIM1_GetCounter();
-      if (c >= servo1_pos) { GPIO_WriteLow(SERVO_GPIO_PORT, SERVO1_GPIO_PIN); }
-      if (c >= servo2_pos) { GPIO_WriteLow(SERVO_GPIO_PORT, SERVO2_GPIO_PIN); }
-      if (c >= 2000) { break; }
-    }
-   
-    // We now have 18mS to update
-    if (++step >= MAX_STEP) { step = 0; }
 
-    uint8_t updown = (step > (MAX_STEP/2)) ? (MAX_STEP - step) : step;
+  uint8_t program = FLASH_ReadByte(FLASH_DATA_START_PHYSICAL_ADDRESS + 0) % NUM_PROGRAMS;
+  uint8_t altmode = (FLASH_ReadByte(FLASH_DATA_START_PHYSICAL_ADDRESS + 1) == 1) ? 1 : 0;
+  uint8_t prog_down = 0;
+
+  // do not send commands right away, to let us recover is battery is dead
+  int16_t step = -10;
+  uint16_t led_step = 0;
+  
+  while (1) {
     
-    servo1_pos = 600 + updown * 8;
-    servo2_pos = 1400 - updown * 8;
+    // Wait for timer to reset (happens every 20mS)
+    while (TIM1_GetCounter() > 1000) {};
+   
+    // Send servo out for 2mS (unless we in "holdoff" stage)
+    if (step > 0) { 
+      GPIO_WriteHigh(SERVO_GPIO_PORT, SERVO1_GPIO_PIN | SERVO2_GPIO_PIN);
+      while (1) {
+        uint16_t c = TIM1_GetCounter();
+        if (c >= servo1_pos) { GPIO_WriteLow(SERVO_GPIO_PORT, SERVO1_GPIO_PIN); }
+        if (c >= servo2_pos) { GPIO_WriteLow(SERVO_GPIO_PORT, SERVO2_GPIO_PIN); }
+        if (c >= 2000) { break; }
+      }
+    } else {
+      while (TIM1_GetCounter() < 2000) {};
+    }
     
-    if (step < 10) {
-      GPIO_WriteLow(LED_GPIO_PORT, LED_GPIO_PIN);
+    // Servo send done, we now have 18mS to update
+    
+    if (++step >= MAX_STEP) { step = 0; led_step = 0; }
+    led_step++;
+
+    // check program/mode switch
+    if (!GPIO_ReadInputPin(BUTTON_GPIO_PORT, BUTTON_GPIO_PIN)) {
+      if (prog_down < 0xF0) { prog_down++; } // button held, count time
+      step = -10; // do not move if button is held
+      led_step = 0;
+    } else if (prog_down) { // button released
+      step = -100; // wait for 2 seconds after release before switching
+      led_step = 0;
+      if (prog_down < 150) {
+        // short press: Toggle program
+        program = (program + 1) % NUM_PROGRAMS;
+        FLASH_Unlock(FLASH_MEMTYPE_DATA);
+        FLASH_ProgramByte(FLASH_DATA_START_PHYSICAL_ADDRESS + 0, program);
+        FLASH_Lock(FLASH_MEMTYPE_DATA);
+      } else {
+        // long press: toggle altmode
+        altmode = altmode ? 0 : 1;
+        FLASH_Unlock(FLASH_MEMTYPE_DATA);
+        FLASH_ProgramByte(FLASH_DATA_START_PHYSICAL_ADDRESS + 1, altmode);
+        FLASH_Lock(FLASH_MEMTYPE_DATA);
+      }
+      prog_down = 0;
+    };
+
+    // Note: servo range is 600 to 1400 (800 mS), with 1000 being center
+    
+    switch (program) {
+    case 0: { // wings simulatenous
+      // updown goes 0 to 100, then 100 to 0
+      uint8_t updown = (step > 200) ? 0 : (step > 100) ? (200 - step) : step;
+      servo1_pos = 600 + updown * 8;
+      servo2_pos = 1400 - updown * 8;
+    }; break;
+    case 1: { // wings one at a time, plain + reversed
+      uint8_t updown1 = (step > 100) ? 0 : (step > 50) ? (100 - step) : step;
+      uint8_t updown2 = (step > 200) ? 0 : (step > 150) ? (200 - step) : (step > 100) ? (step - 100) : 0;
+      servo1_pos = 600 +  updown1 * 16;
+      servo2_pos = 1400 - updown2 * 16;
+    }; break;
+    case 2: {
+      // step, simultaneous
+      uint8_t flip = (step > 50) && (step < 150);
+      servo1_pos = 600 + (flip ? 800 : 0);
+      servo2_pos = 600 + (flip ? 0 : 800);
+    }; break;
+    case 3: {
+      // "hammer": motor 1 hits 3 times, then motor 2 falls
+      // hits are 0..50/50..100/100..150
+      // fall is 125..175
+      
+      // updown1: 0..25 range, repeats 3 times then 0
+      uint8_t substep = (step % 50);
+      uint8_t ham1 = (step > 150) ? 0 : (substep > 25) ? (50 - substep): substep;
+      servo1_pos = 600 + ham1 * 32;
+
+      // updown2: 0..50 range as well, sawtooth shape
+      uint8_t ham2 = (step < 125) ? 0 : (step > 190) ? 0 : (step > 175) ? 50 : (step - 125);
+      servo2_pos = 600 + ham2 * 16;
+    }; break;      
+    default:
+      servo1_pos = 1000;
+      servo2_pos = 1000;
+    }
+
+    if (altmode) {
+      // flip servo 2
+      servo2_pos = 2000 - servo2_pos;
+    }
+
+    // blink LED to indicate program #.. each blink is 16 cycles (320 mS)
+    // first blink is extra long if we are in altmode
+    uint8_t blinkslot = (led_step >> 4);
+    if (prog_down ? 0 :
+        blinkslot ? (blinkslot <= (program + 1) && ((led_step & 15) < 7))
+        : (altmode && (led_step > 2))) {
+      GPIO_WriteLow(LED_GPIO_PORT, LED_GPIO_PIN); // LED on
     } else {      
-      GPIO_WriteHigh(LED_GPIO_PORT, LED_GPIO_PIN);
+      GPIO_WriteHigh(LED_GPIO_PORT, LED_GPIO_PIN); // LED off
     }
   }
 

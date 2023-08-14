@@ -6,8 +6,7 @@
 #include "stm8s_gpio.h"
 #include "stm8s_tim1.h"
 #include "stm8s_clk.h"
-
-// #include "stm8s_uart1.h"
+#include "stm8s_flash.h"
 
 #define assert_param(expr) ((void)0)
 
