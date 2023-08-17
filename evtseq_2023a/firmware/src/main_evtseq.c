@@ -17,15 +17,6 @@
 #define BUTTON_START_GPIO_PIN  (GPIO_PIN_3)  // Active-low output
 
 
-void delay_ms (uint16_t ms) {
-  for (uint16_t i=0; i<=ms; i++) {
-    //for (uint8_t j=0; j<120; j++) // Nop = Fosc/4
-    for (uint8_t k=0; k<10; k++)
-      for (uint8_t j=0; j<120; j++) // Nop = Fosc/4
-        __asm__("nop"); 
-  }
-}
-
 #define P(a, b, c, d) ((a) | ((b) << 1) | ((c) << 2) | ((d) << 3))
 typedef struct {
   uint8_t pins; // pins to set, bitmask from P macro
@@ -34,27 +25,33 @@ typedef struct {
 
 const prog_step_t prog_steps[] = {
   // program 0
-  { P(1, 0, 0, 0), 1000 },
-  { P(1, 1, 0, 0), 2000 },
-  { P(1, 0, 1, 0), 2000 },
-  { P(1, 0, 0, 1), 2000 },
+  { P(1, 0, 0, 0), 2125 },
+  { P(1, 1, 0, 0), 2125 },
+  { P(1, 0, 1, 0), 2125 },
+  { P(1, 0, 0, 1), 2125 },
   { 0, 0 },
   // program 1
-  { P(1, 0, 0, 0), 2000 },
-  { P(1, 1, 0, 0), 2000 },
-  { P(1, 1, 1, 0), 2000 },
-  { P(1, 1, 1, 1), 2000 },
+  { P(1, 0, 0, 0), 4250 },
+  { P(1, 1, 0, 0), 4250 },
+  { P(1, 0, 1, 0), 4250 },
+  { P(1, 0, 0, 1), 4250 },
+  { 0, 0 },
+  // program 2
+  { P(1, 0, 0, 0), 4250 },
+  { P(1, 1, 0, 0), 4250 },
+  { P(1, 1, 1, 0), 4250 },
+  { P(1, 1, 1, 1), 4250 },
   { 0, 0 },
   // program 3
-  { P(1, 0, 0, 0), 5000 },
-  { P(0, 1, 0, 0), 5000 },
-  { P(0, 0, 1, 0), 5000 },
-  { P(0, 0, 0, 1), 5000 },
+  { P(1, 0, 0, 0), 4250 },
+  { P(0, 1, 0, 0), 4250 },
+  { P(0, 0, 1, 0), 4250 },
+  { P(0, 0, 0, 1), 4250 },
   { 0, 0 },
   // program 4
-  { P(1, 1, 0, 0), 5000 },
-  { P(0, 1, 1, 0), 5000 },
-  { P(0, 0, 1, 1), 5000 },
+  { P(1, 1, 0, 0), 4250 },
+  { P(0, 1, 1, 0), 4250 },
+  { P(0, 0, 1, 1), 4250 },
   { 0, 0 },
   // end
   { 0, 0 }
@@ -173,7 +170,7 @@ void main(void)
     if (mode == IDLE) { // We should not really be in idle.. so if we end up there, blink fast!
       set_led((time_ms & 127) < 60);
     } else {
-    // led is blinking based on program, 1-5 times, each blink 0.256 sec, repeating every 2.048 seconds
+      // led is blinking based on program, 1-5 times, each blink 0.256 sec, repeating every 2.048 seconds
       set_led(((time_ms & 255) > 180) &&
               (((time_ms & 2047) >> 8) <= program));
     }

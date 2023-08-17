@@ -1,14 +1,21 @@
 #!/bin/bash
 set -e -u -o pipefail
-cd $(dirname $(readlink -f "$0"))
+cd $(dirname "$0")  # no "readlink -f", allow symlinks
 
-progfile=.pio/build/stm8sblue/firmware.hex
+if [[ "${WF_NOBUILD:-}" == "" ]]; then
+    pio run
+    cp $PWD/.pio/build/stm8sblue/firmware.hex firmware.hex
+fi
+progfile=$PWD/firmware.hex
 ls -lah $progfile
-pio run
 
 flash_cmd() {
     ~/.platformio/packages/tool-stm8flash/stm8flash \
         -c stlinkv2 -p stm8s103?3 "$@"
+}
+
+play_sound() {
+    play -q "$1" 2> >(grep -v "play WARN alsa: can't encode 0-bit Unknown or not applicable") &
 }
 
 while true; do 
@@ -19,25 +26,25 @@ while true; do
     while [[ "$ok" != "yy" ]]; do
         if flash_cmd -r /tmp/testread.hex |& grep -v "^Due to its file extension" | xargs echo; then
             ok="y$ok"
-            play -q /usr/share/sounds/freedesktop/stereo/bell.oga &
+            play_sound /usr/share/sounds/freedesktop/stereo/bell.oga 
             # Need to get 2 reads in a row for success
         else
-            play -q /usr/share/sounds/freedesktop/stereo/device-removed.oga 2>/dev/null&
+            play_sound /usr/share/sounds/freedesktop/stereo/device-removed.oga
             ok=""
+            sleep 0.5
         fi
-        sleep 0.5
     done
-    play -q /usr/share/sounds/freedesktop/stereo/message.oga &
+    play_sound /usr/share/sounds/freedesktop/stereo/message.oga
     if flash_cmd -s flash -w $progfile; then
         echo Success
-        play -q /usr/share/sounds/freedesktop/stereo/complete.oga &
+        play_sound /usr/share/sounds/freedesktop/stereo/complete.oga
     else
         echo Failure: $?
-        play -q /usr/share/sounds/freedesktop/stereo/suspend-error.oga &
+        play_sound /usr/share/sounds/freedesktop/stereo/suspend-error.oga
     fi
     echo Getting ready for next device...
     echo
-    sleep 3
+    sleep ${WF_DELAY:-3}
 done
     
     
