@@ -35,4 +35,25 @@ Thought about removing outer set of speaker pads, decided it's OK.
 
 Order quote: $56.99 for 50x (black, lead-free)
 
+Test result: seem to work
+
+Note for revision 3:
+- Maybe move pin holes a bit further for speaker hole
+- Or more extreme: make speaker pads longer, add multiple set of holes
+  to accomodate various sizes of speakers
+- Increase speaker diameter
+
+Speaker selection:
+- Was designed for aliexpress speaker
+  magnet diameter: 15.8mm
+  contact spacing: 7 - 13.8mm
+- ebay https://www.ebay.com/itm/144996352943 (seller dgkunkungy10, $13.59/20)
+  "20mm-50mm 0.5W 8 ohm Inside Magnet Loudspeaker Electronic Speaker for Arduino Pi"
+  magnet diameter: 17.3mm - does not fit in PCB
+  contact spacing: 10.1 - 14.7mm
+  
+  
+
+  
+
 

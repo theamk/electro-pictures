@@ -31,4 +31,7 @@ Improved pulse resistance, motivated by evtseq_2023a work.
 
 Order quote: $43.67 for 30x (blue, lead-free)
 
+Testing notes:
+- 3 PCBs were bad - STM8 was mounted with offset of 1 pin
+
 

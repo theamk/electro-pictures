@@ -31,6 +31,11 @@ Check results:
 - default mode (both channels at once) works, gets ~2uA idle current
 - chained mode does not work, forgot caaps
 
+Measuring duration:
+- Unit 1: 4.16s/8.57s on battery; 4.03s/8.25s @ 5V, 4.45s/9.08-9.11s @ 3.3V
+- Unit 2: 4.25-4.29s/8.70-8.76s on battery; 4.48-4.51/8.93-9.15s @ 3.3V
+- Unit 3: 5.05-5.31s/10.1-10.5s on battery; 5.13-5.34s/10.40-10.49s @ 3.3V
+
 Revision 2
 ----------
 
@@ -38,6 +43,15 @@ Fixed chained mode with RC circuit
 Made chained mode the default
 
 Ordered: $54.13 for 30x (green, lead-free)
+
+Testing notes:
+- It's annoying that thing is activated on power-on. Can we fix this?
+- Re-trigger is possible in chained mode - A can be activated while B is active
+
+Ideas for next revision:
+- make all connectors align on 0.1" grid, to allow easy test rig making
+- make it white, so we have white PCBs
+
 
 
 

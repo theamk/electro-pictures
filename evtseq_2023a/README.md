@@ -37,5 +37,13 @@ Revision 2
 - Shrunk the board a bit
 - Added "rev2" text at back silkscreen
 
+Ordered: 5x for $34.90
+
+Test results:
+- Seems more robust, at least does not reboot when powering servo/speakers
+- Size decrease is really tiny, the board is still huge
+
+Ordered: 30x for $71.40
+
 
 
