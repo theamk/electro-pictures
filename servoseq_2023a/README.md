@@ -35,10 +35,10 @@ Testing notes:
 - 3 PCBs were bad - STM8 was mounted with offset of 1 pin
 
 Revision 2 / 2024 reorder
-----------
+-------------------------
 
 22uF cap went into "Extended" mode
-D1 (Green LEDs in 0603) out of stock, went to yellow (C72038)
+D1 (C72043, Green LEDs in 0603) out of stock, went to yellow (C72038)
 
 Order quote: $103.99 for 50x (blue, lead-free)
 including $27.23 PCBs, $76.76 assembly:
@@ -48,4 +48,13 @@ shipping $58 (UPS Express Saver)
 Order quote: $37.91 for 30x (blue, lead-free)
 including $7.23 PCBs, $30.68 assembly:
  $12.19 in components, $2.82 SMT assembly, $5.74 "extended component fee"
+
+Revision 2 / 2025-06 reorder
+-------------------------
+D1 (C72043, Green LEDs in 0603) out of stock, went to yellow (C72038)
+
+Order quote: $45.06 for 30x (blue, lead-free)
+including $6.80 PCB, $38.26 assembly
+ $13.68 in components, $4,62 SMT assembly, $9 "extended component fee"
++ additional 55% tariff at checkout
 

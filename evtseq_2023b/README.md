@@ -50,7 +50,37 @@ Testing notes:
 
 Ideas for next revision:
 - make all connectors align on 0.1" grid, to allow easy test rig making
-- make it white, so we have white PCBs
+- make it white, so we have white PCBs (this makes it expensive)
+- switch LEDs to 0805, they seem more common
+
+Revision 2, 2025-06 reorder
+---------------------------
+D5 (C72043, Green LED in 0603) was out of stock, chose C2286 "Red 0603 LED"
+
+Price quote for 30x (green, lead-free): $64.66 for 30x
+including $8.60 PCB, $56.66 assembly
+ $22.95 in components, $4.52 SMT assembly, $18 "extended component fee"
++ additional 55% tariff at checkout
+
+(+$15.72 shipping Global Standard, 8-13 business days)
+
+order got cancelled due to techinical error. Re-order gave new prices:
+Price quote for 30x (green, lead-free): $68.09 for 30x
+including $8.00 PCB, $60.09 assembly
+ $25.21 in components, $5.69 SMT assembly, $18 "extended component fee"
+
+  
+-------
+Bigger change:
+- Possibly re-do using Schmidt-trigger NAND/flip-flop
+  - Nexperia 74AHC123AD datasheet shows it's used on input anyway, so there is no precision loss
+  - This should help with "do not activate on power on", and to disable retrigger
+- Possibly re-do using low-power comparator + discretes
+  - CD14538 datasheet shows divider activated by output pin - this way Iq is very low when device is
+    off
+- Possibly add potentiometer for delay settings
+  - Can we set up things so ch1 and ch2 are both affected at the same time?
+  - Or maybe create all-new "1-channel" timer for this? Can use 8-pin part then for smaller size..x
 
 
 
