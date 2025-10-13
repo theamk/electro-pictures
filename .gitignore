@@ -2,3 +2,4 @@
 .pio
 */*-backups/*.zip
 */~*.lck
+*/*.kicad_sch_old
