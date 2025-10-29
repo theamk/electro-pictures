@@ -1,0 +1,52 @@
+next-gen design
+
+existing:
+  ISD18B20 chip in DIP socket, remove to program
+  50mm speaker soldered directly to PCB (non-standard process)
+  cost for last order (2024):
+    ISD18S20 in DIP-14 - $0.75  ($0.74 to $0.78)
+    Speaker 50mm       - $0.70  ($0.53 to $0.80)
+    PCB                - $1.25  (for 50x batch)
+    total: $2.7
+    
+desired properties:
+  - Better speaker mount (maybe speaker with pins)
+  - Easier to source part
+  - No chip replacement - program with chip in board (with clip or edge connector)
+
+new speaker:
+- PC-mount "3013" speaker
+   - aliexpress: $1.266 in 2025-09, https://www.aliexpress.us/item/2251832605561774.html
+   - alibaba: $0.59 + tax for 50x in 2025-09, https://www.alibaba.com/product-detail/3013-dia-30MM-13MM-8ohm-1W_1601191132836.html
+   - 30mm, so may be too quiet with ISD1820
+   - maybe with external amp? need to test.
+- Keep existing 50 mm speaker, but add 3d printed case + wires
+   - need to prorotype
+   - alibaba says $0.84 + tax in 2025-09 https://www.alibaba.com/product-detail/50Mm-round-4ohm-3W-8ohm-3W_1601461410071.html
+   
+- cannot find voice recorder in SMD, so maybe DIY?
+   - design: cheap MCU, EEPROM, maybe audio amp, speaker
+   - EEPROM (8 bit x 4000 Hz x 8 seconds = 256KBit / 32 KByte)
+      - JLCPCB: ZD24C256A I2C 256Kbit (SOIC-8, 1.8-5.5V) -> $0.13/ea (and many alternatives)
+   - MCU (prices JLCPCB, 2029-09):
+      - related:  https://cpldcpu.com/2019/08/12/the-terrible-3-cent-mcu/
+      - related: "amazing $1 mcu" https://jaycarlson.net/microcontrollers/
+      - STM8S003F3P6TR (2.95-5.5V) -> $0.34/ea  (Vcc range is not ideal)
+         or STM8S003F3U6TR (QFN case) -> $0.25/ea
+      - STC8H1K08 (1.9-5.5V. QFN-20) -> $0.20/ea,(or $0.13 for 8-pin version, STC8G1K17)
+         STC8G: https://www.stcmicro.com/datasheet/STC8G-en.pdf (STC8G1K17A same price)
+           8051 core, 17K flash, 1K RAM, no eeprom?
+         STC8H: https://www.stcmicro.com/datasheet/STC8H-en.pdf (ex STC8H1K08, supported by platformio)
+           8051 core, 8K flash, 1K RAM, 4K EEPROM, SPI, UART, 10 bit ADC, 3x timer-counter with PWM, USB bootloader
+           0.4uA power down, 3mA normal mode, 20mA output current           
+           serial port bootloader
+         STC8H3K64S2 is $0.65/ea and has _64KB of flash_
+      - ATTINY20 (1.8-5.5V, SOIC-14) -> $0.50/ea
+      - PADAUK PFS154-S08 (2-5.5V) -> $0.07/ea  (but needs 5-wire HW programming)
+      - TI MSPM0C1103SDYYR (1.6-3.6V) -> $0.26 ea (bad Vcc range, but TI and pretty powerful)
+   - audio amp:
+      FM8002E (2W, 1.6-6V), $0.03/ea
+   
+for STC8, we expose UART (programming mode is entered by interrupting power), so 4 pins total
+for recorder, either use laptop or maybe do a special device later (raspberry-pi based?)
+
