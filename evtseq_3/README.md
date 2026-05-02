@@ -23,6 +23,15 @@ Order notes 2025-10-11:
   - $3.10 PCB, $24.42 assembly: $9.00 extended part fee (3x), $4.54 parts
 - Final price: $23.18 (+$3.30 shipping, +$1.36 tax, -$9.00 SMT coupon)
 
+Testing notes:
+- When button is mounted, programming clip is very hard to use.
+  Need to move programming pinout closer to the edge.
+- Red LED has 1K resistor... that's really dim! Change to 220.
+- This one also have STC8H1K17T ("T" model) with weird pinout
+- There is a short bootloader time when outputs are half-on.. need 
+  to add pull-ups
+- Measured sleep current.. 2.9uA (3xAAA, with nothing attached)
+
 
 
 
