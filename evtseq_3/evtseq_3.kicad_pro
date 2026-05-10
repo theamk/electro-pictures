@@ -48,7 +48,7 @@
         "silk_text_thickness": 0.15,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.5
+          "min_clearance": 0.127
         }
       },
       "diff_pair_dimensions": [
@@ -58,7 +58,32 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "courtyards_overlap|104580000|86605459|b7a38401-0520-485f-a26d-0110adfea231|bd9ca090-9c9f-4674-b53f-e71782598347",
+          ""
+        ],
+        [
+          "courtyards_overlap|152400260|101333843|282f1dc6-f03c-4990-9991-0087daa33dc0|b7ebfde2-3b1a-49f0-a76a-60e9b6fdf99a",
+          ""
+        ],
+        [
+          "silk_edge_clearance|123698000|105410000|e0476273-e584-412e-b02e-7f07db0c5f24|d3d60834-6b34-44ae-a4b1-5d550128bbd1",
+          ""
+        ],
+        [
+          "silk_edge_clearance|131428000|105410000|e0476273-e584-412e-b02e-7f07db0c5f24|b775a6be-595d-44f5-bdde-ccc2894b5278",
+          ""
+        ],
+        [
+          "silk_overlap|146918914|102574768|2dec7b27-f4bf-4624-9ef0-3d4c883da65e|b8fed9c7-edcc-4621-a05b-1f7e90e35924",
+          ""
+        ],
+        [
+          "starved_thermal|131318000|97710000|88c05bb0-970a-4f0b-85a3-b0c62f9b860a|24d5ac92-cd5d-4871-83bc-65a09eeebcb1|F.Cu",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -102,7 +127,7 @@
         "pth_inside_courtyard": "ignore",
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
-        "silk_over_copper": "warning",
+        "silk_over_copper": "ignore",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",

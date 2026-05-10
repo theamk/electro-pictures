@@ -19,5 +19,8 @@ some colors are more expensive in LeadFree HASL
   Green, Purple, Blue, Black - no fee
 > There are very few people choose below combined specifications.
 > PCB Prototype,2 layer,1.6 thickness,Red,LeadFree HASL-RoHS,1 oz copper.
-  
+
+2026:
+evtseq_3    - Blue
+
 
