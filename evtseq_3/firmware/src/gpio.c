@@ -1,4 +1,5 @@
 #include "gpio.h"
+#include <fw_iap.h>
 
 // "ch1" control (general purpose 2x4 power)
 #define CH1_nEN     P11
@@ -42,12 +43,16 @@ INTERRUPT(Int1_Routine, EXTI_VectInt1) {
   setup_hit = 1;
 }
 
+uint8_t start_down() {
+  return (START_BTN == 0);
+}
+
 void enable_ch1(uint8_t enable) {
   CH1_nEN = enable ? 0 : 1;
 }
 
 void init_gpio(void) {
-  enable_servo(0);
+  enable_servo(SERVO_OFF);
   SERVO_nEN = 1;
   enable_ch1(0);
   LED_RED = 0;
@@ -61,16 +66,18 @@ void init_gpio(void) {
   EXTI_Int1_SetIntState(1);
 }
 
-void enable_servo(uint8_t enable) {
-  uint8_t p1_outs = INIT_P0_OUT | (enable ? INIT_P0_OUT_SERVO : 0);
+void enable_servo(uint8_t mode) {
+  uint8_t outputs_on = (mode == SERVO_ON);
+  uint8_t timer_on = (mode != SERVO_OFF);
+  uint8_t p1_outs = INIT_P0_OUT | (outputs_on ? INIT_P0_OUT_SERVO : 0);
 
   SERVO1_OUT = 0;
   SERVO2_OUT = 0;
   GPIO_P1_SetMode(p1_outs, GPIO_Mode_Output_PP);
   GPIO_P1_SetMode(p1_outs ^ 0xff, GPIO_Mode_Input_HIP);
 
-  if (enable) {
-    SERVO_nEN = 0; // power up servo right away
+  if (timer_on) {
+    SERVO_nEN = outputs_on ? 0 : 1;
 
     PWMA_SetCounterState(HAL_State_OFF);
     PWMA_SetOverallState(HAL_State_OFF);
@@ -93,11 +100,11 @@ void enable_servo(uint8_t enable) {
     PWMA_PWM4_SetComparePreload(HAL_State_ON);
     PWMA_PWM3_ConfigOutputMode(PWM_OutputMode_PWM_HighIfLess);
     PWMA_PWM4_ConfigOutputMode(PWM_OutputMode_PWM_HighIfLess);
-    PWMA_SetPinOutputState(PWM_Pin_3 | PWM_Pin_4, HAL_State_ON);
+    PWMA_SetPinOutputState(PWM_Pin_3 | PWM_Pin_4, outputs_on ? HAL_State_ON : HAL_State_OFF);
     PWMA_PWM3_SetPortPolar(0);
     PWMA_PWM4_SetPortPolar(0);
-    PWMA_PWM3_SetPortState(HAL_State_ON);
-    PWMA_PWM4_SetPortState(HAL_State_ON);
+    PWMA_PWM3_SetPortState(outputs_on ? HAL_State_ON : HAL_State_OFF);
+    PWMA_PWM4_SetPortState(outputs_on ? HAL_State_ON : HAL_State_OFF);
 #else
     // K17T: servo1 on PWM4P(P16), servo2 on PWM2N(P13)
     PWMA_PWM4_SetPort(PWMA_PWM4_AlterPort_P16_P17);
@@ -109,12 +116,12 @@ void enable_servo(uint8_t enable) {
     PWMA_PWM2_SetComparePreload(HAL_State_ON);
     PWMA_PWM4_ConfigOutputMode(PWM_OutputMode_PWM_HighIfLess);
     PWMA_PWM2_ConfigOutputMode(PWM_OutputMode_PWM_HighIfLess);
-    PWMA_SetPinOutputState(PWM_Pin_2N | PWM_Pin_4, HAL_State_ON);
+    PWMA_SetPinOutputState(PWM_Pin_2N | PWM_Pin_4, outputs_on ? HAL_State_ON : HAL_State_OFF);
     PWMA_PWM2_SetPortState(HAL_State_OFF);
     PWMA_PWM2N_SetPortPolar(0);
-    PWMA_PWM2N_SetPortState(HAL_State_ON);
+    PWMA_PWM2N_SetPortState(outputs_on ? HAL_State_ON : HAL_State_OFF);
     PWMA_PWM4_SetPortPolar(0);
-    PWMA_PWM4_SetPortState(HAL_State_ON);
+    PWMA_PWM4_SetPortState(outputs_on ? HAL_State_ON : HAL_State_OFF);
 #endif
 
     set_servo(0, 0);
@@ -163,4 +170,40 @@ void set_servo(int16_t val1, int16_t val2) {
 INTERRUPT(PWMA_Routine, EXTI_VectPWMA) {
   servo_step = 1;
   SFRX_RESET(PWMA_SR1, 0);
+}
+
+// EEPROM access functions
+#define EEPROM_ADDR_SETTINGS  0x0000
+
+void eeprom_read_settings(Settings_t* settings) {
+  uint8_t* ptr = (uint8_t*)settings;
+  uint16_t addr = EEPROM_ADDR_SETTINGS;
+
+  IAP_SetWaitTime();
+
+  for (uint8_t i = 0; i < sizeof(Settings_t); i++) {
+    IAP_CmdRead(addr++);
+    *ptr++ = IAP_ReadData();
+  }
+
+  // Validate: if repeats is invalid, use default
+  if (settings->repeats < SETTING_REPEATS_MIN || settings->repeats > SETTING_REPEATS_MAX) {
+    settings->repeats = SETTING_REPEATS_DEFAULT;
+  }
+}
+
+void eeprom_write_settings(const Settings_t* settings) {
+  const uint8_t* ptr = (const uint8_t*)settings;
+  uint16_t addr = EEPROM_ADDR_SETTINGS;
+
+  IAP_SetWaitTime();
+
+  // Erase sector first (512-byte aligned)
+  IAP_CmdErase(addr);
+
+  // Write settings
+  for (uint8_t i = 0; i < sizeof(Settings_t); i++) {
+    IAP_WriteData(*ptr++);
+    IAP_CmdWrite(addr++);
+  }
 }
