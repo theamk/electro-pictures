@@ -103,3 +103,9 @@ Order notes 2026-05-10
   - Mentions $9.99 "prepaid amount" (parts from the library)
   - will combine shipping
 
+Order notes 2026-09-25
+- $71.45 total (30x blue, lead-free)
+   - $8.60 PCB, $62.85 assembly; $18.54 extended part fee (6x), $26.77 parts
+- Final price: $134.91 (+32.99 DHL shipping, +$32.88 customs duties, -$9.00 SMT coupon, $6.59 sales tax)
+  - Mentions $9.99 "prepaid amount" (parts from the library)
+
