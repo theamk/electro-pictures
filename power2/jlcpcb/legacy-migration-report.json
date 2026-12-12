@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "generations": [
+    {
+      "generation_id": "54ae31a3442fcee07eab0f808e461967b799d1043498a67bd8c48fda86c920bd",
+      "database": "jlcpcb/project.db",
+      "source_digests": [
+        "9c7ae79d38eb9d63909da472a5cb61c4cf727096d31b6336e11c333e78894408"
+      ],
+      "observations": [
+        {
+          "board_name": "power2.kicad_pcb",
+          "rows": [
+            {
+              "reference": "J2",
+              "legacy_value": "C20079",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "6a7c755d-e83f-4446-96cc-ac33016c4456"
+              ],
+              "identity": [
+                "J2",
+                "XH2.54-2P PH2.0",
+                "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797046065914791834
+            },
+            {
+              "reference": "J1",
+              "legacy_value": "C192300",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "66ba20a9-84f5-41c7-9860-0072850a1ddd"
+              ],
+              "identity": [
+                "J1",
+                "Conn_02x04_Counter_Clockwise",
+                "PinHeader_2x04_P2.54mm_Vertical_SMD",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797046065914791834
+            },
+            {
+              "reference": "F1",
+              "legacy_value": "C20810",
+              "native_value": "C20810",
+              "status": "planned",
+              "disposition": "imported",
+              "component_ids": [
+                "ec99fc86-0e9a-4075-8162-59cddfdf832b"
+              ],
+              "identity": [
+                "F1",
+                "16V 1.5A 100A 3A 1812 Resettable Fuses",
+                "R_1812_4532Metric",
+                false,
+                false
+              ],
+              "reason": "recover into missing native assignment",
+              "provenance_order": 1797046065914791834
+            }
+          ]
+        },
+        {
+          "board_name": "power2.kicad_pcb",
+          "rows": [
+            {
+              "reference": "J2",
+              "legacy_value": "C20079",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "6a7c755d-e83f-4446-96cc-ac33016c4456"
+              ],
+              "identity": [
+                "J2",
+                "XH2.54-2P PH2.0",
+                "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "J1",
+              "legacy_value": "C192300",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "66ba20a9-84f5-41c7-9860-0072850a1ddd"
+              ],
+              "identity": [
+                "J1",
+                "Conn_02x04_Counter_Clockwise",
+                "PinHeader_2x04_P2.54mm_Vertical_SMD",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "F1",
+              "legacy_value": "C20810",
+              "native_value": "C20810",
+              "status": "accounted",
+              "disposition": "imported",
+              "component_ids": [
+                "ec99fc86-0e9a-4075-8162-59cddfdf832b"
+              ],
+              "identity": [
+                "F1",
+                "16V 1.5A 100A 3A 1812 Resettable Fuses",
+                "R_1812_4532Metric",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            }
+          ]
+        }
+      ],
+      "override_messages": [],
+      "known_override_messages": [],
+      "retention_notices": {
+        "power2.kicad_pcb": {
+          "current_messages": [],
+          "known_messages": []
+        }
+      },
+      "retired": true
+    }
+  ]
+}

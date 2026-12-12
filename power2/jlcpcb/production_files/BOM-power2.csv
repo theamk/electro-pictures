@@ -1,4 +1,4 @@
-Comment,Designator,Footprint,LCSC
-Conn_02x04_Counter_Clockwise,J1,PinHeader_2x04_P2.54mm_Vertical_SMD,C192300
-XH2.54-2P PH2.0,J2,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C20079
-16V 1.5A 100A 3A 1812 Resettable Fuses,F1,R_1812_4532Metric,C20810
+Comment,Designator,Footprint,LCSC,Quantity
+16V 1.5A 100A 3A 1812 Resettable Fuses,F1,R_1812_4532Metric,C20810,1
+PH2.0,J2,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,C7429542,1
+~,J1,PinHeader_2x05_P2.54mm_Vertical_SMD,C32713285,1
